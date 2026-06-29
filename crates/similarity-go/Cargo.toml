@@ -1,0 +1,35 @@
+[package]
+name = "similarity-go"
+version = "0.5.1"
+edition = "2021"
+license = "MIT"
+description = "CLI tool for detecting code duplication in Go projects"
+authors = ["mizchi"]
+repository = "https://github.com/mizchi/similarity"
+homepage = "https://github.com/mizchi/similarity"
+documentation = "https://docs.rs/similarity-go"
+keywords = ["go", "duplicate", "detection", "cli", "similarity"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "similarity-go"
+path = "src/main.rs"
+
+[lib]
+name = "similarity_go"
+
+[dependencies]
+similarity-core = { version = "0.5.1", path = "../core" }
+clap = { version = "4.5", features = ["derive"] }
+anyhow = "1.0"
+walkdir = "2.5"
+ignore = "0.4"
+rayon = "1.10"
+globset = "0.4"
+tree-sitter = { workspace = true }
+tree-sitter-go = { workspace = true }
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.1"
+tempfile = "3.10"

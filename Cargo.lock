@@ -1600,6 +1600,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "similarity-go"
+version = "0.5.1"
+dependencies = [
+ "anyhow",
+ "assert_cmd",
+ "clap",
+ "globset",
+ "ignore",
+ "predicates",
+ "rayon",
+ "similarity-core",
+ "tempfile",
+ "tree-sitter",
+ "tree-sitter-go",
+ "walkdir",
+]
+
+[[package]]
 name = "similarity-mbt"
 version = "0.5.1"
 dependencies = [

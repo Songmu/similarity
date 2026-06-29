@@ -1,4 +1,4 @@
-# similarity-ts/rs/py
+# similarity-ts/rs/py/go
 
 High-performance code similarity detection tools written in Rust. Detects duplicate functions and similar code patterns across your codebase in multiple programming languages.
 
@@ -9,8 +9,9 @@ High-performance code similarity detection tools written in Rust. Detects duplic
 | **similarity-ts**      | TypeScript/JavaScript     | ✅ **Production Ready** | Most mature and production-tested |
 | **similarity-py**      | Python                    | ⚠️ **Beta**             | Not production-tested yet         |
 | **similarity-rs**      | Rust                      | ⚠️ **Beta**             | Not production-tested yet         |
+| **similarity-go**      | Go                        | ⚠️ **Beta**             | Not production-tested yet         |
 | **similarity-elixir**  | Elixir                    | 🧪 **Experimental**     | Early development stage           |
-| **similarity-generic** | Go, Java, C/C++, C#, Ruby | 🧪 **Experimental**     | Early development stage           |
+| **similarity-generic** | Java, C/C++, C#, Ruby, Go | 🧪 **Experimental**     | Early development stage           |
 | **similarity-md**      | Markdown                  | 🧪 **Experimental**     | Early development stage           |
 | **similarity-css**     | CSS/SCSS                  | 🧪 **Experimental**     | Prototype implementation          |
 
@@ -75,11 +76,12 @@ The AI will analyze patterns and suggest refactoring strategies.
 
 - **similarity-py** - Python similarity detection ⚠️ _Not production-tested_
 - **similarity-rs** - Rust similarity detection ⚠️ _Not production-tested_
+- **similarity-go** - Go similarity detection ⚠️ _Not production-tested_
 
 ### Experimental
 
 - **similarity-elixir** - Elixir similarity detection 🧪 _Experimental_
-- **similarity-generic** - Generic similarity detection for Go, Java, C/C++, C#, Ruby 🧪 _Experimental_
+- **similarity-generic** - Generic similarity detection for Java, C/C++, C#, Ruby, and Go (via tree-sitter) 🧪 _Experimental_
 - **similarity-md** - Markdown similarity detection 🧪 _Experimental_
 - **similarity-css** - CSS/SCSS similarity detection 🧪 _Experimental_ - Detects duplicate styles and BEM variations
 
@@ -131,6 +133,16 @@ cargo install similarity-rs
 similarity-rs --help
 ```
 
+### Go
+
+```bash
+# Install from crates.io
+cargo install similarity-go
+
+# Use the installed binary
+similarity-go --help
+```
+
 ### Elixir
 
 ```bash
@@ -141,14 +153,15 @@ cargo install similarity-elixir
 similarity-elixir --help
 ```
 
-### Other Languages (Go, Java, C/C++, C#, Ruby)
+### Other Languages (Java, C/C++, C#, Ruby)
+
+> **Note**: Go now has a dedicated tool (`similarity-go`). For new projects, prefer `cargo install similarity-go`. The generic tool's Go support remains available for compatibility.
 
 ```bash
 # Install from crates.io
 cargo install similarity-generic
 
 # Use the installed binary
-similarity-generic --language go main.go
 similarity-generic --language java Main.java
 ```
 
@@ -166,6 +179,7 @@ cargo build --release
 cargo install --path crates/similarity-ts
 cargo install --path crates/similarity-py
 cargo install --path crates/similarity-rs
+cargo install --path crates/similarity-go
 ```
 
 ## Usage
@@ -222,6 +236,19 @@ similarity-rs . --skip-test
 
 # Set minimum tokens (default: 30)
 similarity-rs . --min-tokens 50
+```
+
+### Go Specific
+
+```bash
+# Check Go files
+similarity-go .
+
+# Scan a specific package directory
+similarity-go --threshold 0.9 ./pkg
+
+# Skip test files (_test.go)
+similarity-go --skip-test ./pkg
 ```
 
 ## Output Format
@@ -285,7 +312,7 @@ This tool can be integrated into:
 
 1. **AST Parsing**: Language-specific parsers convert code to ASTs
    - TypeScript/JavaScript: oxc-parser (fast)
-   - Python/Rust: tree-sitter
+   - Python/Rust/Go: tree-sitter
 2. **Tree Extraction**: Extracts function/method nodes with structure
 3. **TSED Algorithm**: Tree Structure Edit Distance with size penalties
 4. **Similarity Score**: Normalized score between 0 and 1
@@ -325,6 +352,7 @@ similarity-ts ./src --experimental-overlap \
 - **TypeScript**: Type similarity detection (interfaces, type aliases)
 - **Python**: Class and method detection, decorator support
 - **Rust**: Test function filtering, impl block analysis
+- **Go**: Function and method detection, struct/interface similarity, method receiver support
 
 ## Examples
 
@@ -373,6 +401,18 @@ similarity-rs . \
   --skip-test
 ```
 
+### Go
+
+```bash
+# Find duplicate functions in Go project
+similarity-go ./pkg --threshold 0.85 --print
+
+# Skip test files and set threshold
+similarity-go . \
+  --threshold 0.9 \
+  --skip-test
+```
+
 ## Experimental: Generic Language Support
 
 > ⚠️ **EXPERIMENTAL**: The generic language support is in early development and may have limitations or bugs.
@@ -381,7 +421,7 @@ similarity-rs . \
 
 The `similarity-generic` tool provides experimental support for additional languages using tree-sitter parsers:
 
-- Go
+- Go (consider using `similarity-go` for better performance)
 - Java
 - C
 - C++

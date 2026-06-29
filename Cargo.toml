@@ -5,6 +5,7 @@ members = [
   "crates/similarity-py",
   "crates/similarity-php",
   "crates/similarity-rs",
+  "crates/similarity-go",
   "crates/similarity-generic",
   "crates/similarity-elixir",
   "crates/similarity-md",

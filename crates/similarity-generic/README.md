@@ -38,10 +38,13 @@ Out of the box, `similarity-generic` supports:
 - **C#** (`csharp`, `cs`)
 - **Ruby** (`ruby`, `rb`)
 
-For Python, TypeScript/JavaScript, and Rust, please use the dedicated implementations:
+For Python, TypeScript/JavaScript, Rust, and Go, please use the dedicated implementations:
 - `similarity-py` - Optimized Python analyzer
 - `similarity-ts` - Optimized TypeScript/JavaScript analyzer
-- `similarity-rs` - (planned) Optimized Rust analyzer
+- `similarity-rs` - Optimized Rust analyzer
+- `similarity-go` - Optimized Go analyzer
+
+> **Note**: Go support is available in `similarity-generic`, but `similarity-go` is recommended for better performance and Go-specific features (method receivers, generics, `_test.go` handling).
 
 ## Installation
 
@@ -292,11 +295,12 @@ similarity-generic main.go --config my-go-config.json
 
 ## Performance Considerations
 
-The generic parser uses tree-sitter, which is generally slower than specialized parsers. For languages with dedicated implementations (Python, TypeScript, Rust), use those tools for better performance:
+The generic parser uses tree-sitter, which is generally slower than specialized parsers. For languages with dedicated implementations (Python, TypeScript, Rust, Go), use those tools for better performance:
 
 - `similarity-py` - ~10x faster for Python
 - `similarity-ts` - Uses oxc_parser for superior TypeScript/JavaScript performance
-- `similarity-rs` - (planned) Optimized Rust implementation
+- `similarity-rs` - Optimized Rust implementation
+- `similarity-go` - Optimized Go implementation with method receiver support and generics
 
 ## Contributing
 
